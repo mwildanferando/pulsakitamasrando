@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Lengkap Paket Data - PULSAKITA</title>
+    <!-- Menggunakan Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome untuk Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-100 font-sans min-h-screen flex flex-col justify-between">
+
+    <!-- Header / Navigasi -->
+    <header class="bg-blue-600 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <a href="index.html" class="text-white hover:text-gray-200">
+                    <i class="fas fa-arrow-left text-lg"></i>
+                </a>
+                <span class="font-bold text-xl tracking-wide">Katalog Paket Data</span>
+            </div>
+            <div class="bg-blue-700 px-4 py-2 rounded-xl text-xs font-semibold" id="display-number">
+                Nomor: -
+            </div>
+        </div>
+    </header>
+
+    <!-- Konten Utama: Filter & Katalog Susunan Horizontal Grid -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-6 py-8 space-y-6">
+        
+        <!-- Filter Bar: Search & Pilihan Tab Berdampingan -->
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            
+            <!-- Pilihan Provider -->
+            <div class="flex space-x-2 overflow-x-auto scrollbar-hide py-1" id="provider-tabs">
+                <button onclick="filterProvider('all')" id="tab-all" class="provider-tab px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold whitespace-nowrap transition shadow-sm">
+                    🌟 Semua
+                </button>
+                <button onclick="filterProvider('telkomsel')" id="tab-telkomsel" class="provider-tab px-4 py-2 bg-gray-100 text-gray-600 rounded-xl text-xs font-bold whitespace-nowrap hover:bg-gray-200 transition">
+                    🔴 Telkomsel
+                </button>
+                <button onclick="filterProvider('xl')" id="tab-xl" class="provider-tab px-4 py-2 bg-gray-100 text-gray-600 rounded-xl text-xs font-bold whitespace-nowrap hover:bg-gray-200 transition">
+                    🔵 XL Axiata
+                </button>
+                <button onclick="filterProvider('indosat')" id="tab-indosat" class="provider-tab px-4 py-2 bg-gray-100 text-gray-600 rounded-xl text-xs font-bold whitespace-nowrap hover:bg-gray-200 transition">
+                    🟡 Indosat
+                </button>
+                <button onclick="filterProvider('three')" id="tab-three" class="provider-tab px-4 py-2 bg-gray-100 text-gray-600 rounded-xl text-xs font-bold whitespace-nowrap hover:bg-gray-200 transition">
+                    🟣 Tri (3)
+                </button>
+            </div>
+
+            <!-- Input Pencarian -->
+            <div class="relative min-w-[280px]">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-400">
+                    <i class="fas fa-search text-xs"></i>
+                </span>
+                <input type="text" id="search-input" placeholder="Cari kuota atau nama paket..." 
+                    class="w-full pl-9 pr-4 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none text-xs">
+            </div>
+        </div>
+
+        <!-- Grid Katalog Paket: Menampilkan Produk secara horizontal melebar -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="katalog-container">
+            
+            <!-- ====== TELKOMSEL ====== -->
+            <div onclick="redirectToPayment()" class="product-item border border-gray-200 rounded-2xl p-5 flex justify-between items-center bg-white shadow-sm hover:border-blue-500 hover:shadow-md cursor-pointer transition" data-provider="telkomsel" data-name="omg sosmed 14 gb">
+                <div>
+                    <span class="inline-block bg-red-100 text-red-700 text-[10px] px-2.5 py-1 rounded-md font-bold mb-2">Telkomsel</span>
+                    <h4 class="font-bold text-gray-800 text-base">OMG! Sosmed 14 GB</h4>
+                    <p class="text-xs text-gray-500 mt-1">12GB Utama + 2GB Chat/Sosmed. 30 Hari.</p>
+                </div>
+                <div class="text-right min-w-[100px] border-l border-gray-100 pl-4">
+                    <span class="text-xs text-gray-400 line-through">Rp 65.000</span>
+                    <div class="font-bold text-blue-600 text-lg mt-0.5">Rp 59.800</div>
+                </div>
+            </div>
+
+            <div onclick="redirectToPayment()" class="product-item border border-gray-200 rounded-2xl p-5 flex justify-between items-center bg-white shadow-sm hover:border-blue-500 hover:shadow-md cursor-pointer transition" data-provider="telkomsel" data-name="internet sakti 50 gb">
+                <div>
+                    <span class="inline-block bg-red-100 text-red-700 text-[10px] px-2.5 py-1 rounded-md font-bold mb-2">Telkomsel</span>
+                    <h4 class="font-bold text-gray-800 text-base">Internet Sakti 50 GB</h4>
+                    <p class="text-xs text-gray-500 mt-1">Full Kuota Utama 24 Jam. Masa aktif 30 Hari.</p>
+                </div>
+                <div class="text-right min-w-[100px] border-l border-gray-100 pl-4">
+                    <div class="font-bold text-blue-600 text-lg mt-0.5">Rp 122.000</div>
+                </div>
+            </div>
+
+            <!-- ====== XL AXIATA ====== -->
+            <div onclick="redirectToPayment()" class="product-item border border-gray-200 rounded-2xl p-5 flex justify-between items-center bg-white shadow-sm hover:border-blue-500 hover:shadow-md cursor-pointer transition" data-provider="xl" data-name="xtra combo flex m 30gb">
+                <div>
+                    <span class="inline-block bg-blue-100 text-blue-700 text-[10px] px-2.5 py-1 rounded-md font-bold mb-2">XL Axiata</span>
+                    <h4 class="font-bold text-gray-800 text-base">Xtra Combo Flex M 30GB</h4>
+                    <p class="text-xs text-gray-500 mt-1">Kuota Utama Nasional + Bonus Fleksibel.</p>
+                </div>
+                <div class="text-right min-w-[100px] border-l border-gray-100 pl-4">
+                    <span class="text-xs text-gray-400 line-through">Rp 48.000</span>
+                    <div class="font-bold text-blue-600 text-lg mt-0.5">Rp 42.500</div>
+                </div>
+            </div>
+
+            <!-- ====== INDOSAT ====== -->
+            <div onclick="redirectToPayment()" class="product-item border border-gray-200 rounded-2xl p-5 flex justify-between items-center bg-white shadow-sm hover:border-blue-500 hover:shadow-md cursor-pointer transition" data-provider="indosat" data-name="freedom internet 5 gb">
+                <div>
+                    <span class="inline-block bg-yellow-100 text-yellow-800 text-[10px] px-2.5 py-1 rounded-md font-bold mb-2">Indosat</span>
+                    <h4 class="font-bold text-gray-800 text-base">Freedom Internet 5 GB</h4>
+                    <p class="text-xs text-gray-500 mt-1">100% Kuota Utama tanpa bagi-bagi. 30 Hari.</p>
+                </div>
+                <div class="text-right min-w-[100px] border-l border-gray-100 pl-4">
+                    <div class="font-bold text-blue-600 text-lg mt-0.5">Rp 27.000</div>
+                </div>
+            </div>
+
+            <!-- ====== TRI (3) ====== -->
+            <div onclick="redirectToPayment()" class="product-item border border-gray-200 rounded-2xl p-5 flex justify-between items-center bg-white shadow-sm hover:border-blue-500 hover:shadow-md cursor-pointer transition" data-provider="three" data-name="alwayson 6gb happy">
+                <div>
+                    <span class="inline-block bg-purple-100 text-purple-700 text-[10px] px-2.5 py-1 rounded-md font-bold mb-2">Tri (3)</span>
+                    <h4 class="font-bold text-gray-800 text-base">AlwaysOn (AON) 6GB</h4>
+                    <p class="text-xs text-gray-500 mt-1">Kuota aktif mengikuti masa aktif kartu.</p>
+                </div>
+                <div class="text-right min-w-[100px] border-l border-gray-100 pl-4">
+                    <div class="font-bold text-blue-600 text-lg mt-0.5">Rp 19.500</div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- State Ketika Tidak Menemukan Produk -->
+        <div id="no-product" class="hidden text-center bg-white py-12 rounded-2xl border border-gray-200 text-gray-400">
+            <i class="fas fa-box-open text-5xl mb-3 text-gray-300"></i>
+            <p class="text-sm font-medium">Paket yang Anda cari tidak ditemukan.</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-400 text-xs py-6">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <p>&copy; 2026 PULSAKITA. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Filter & Tangkap URL Parameter -->
+    <script>
+        const searchInput = document.getElementById('search-input');
+        const productItems = document.querySelectorAll('.product-item');
+        const noProduct = document.getElementById('no-product');
+        const displayNum = document.getElementById('display-number');
+        let currentProvider = 'all';
+
+        // 1. Ambil nomor telepon dari parameter URL dan jalankan Auto-Filter Operator
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const phoneNumber = urlParams.get('no');
+            
+            if (phoneNumber) {
+                displayNum.innerText = `Nomor: ${phoneNumber}`;
+                
+                // Cek awalan nomor untuk filter otomatis ketika halaman dibuka
+                if (phoneNumber.startsWith('0811') || phoneNumber.startsWith('0812') || phoneNumber.startsWith('0813') || phoneNumber.startsWith('0821')) {
+                    triggerTabProgrammatically('telkomsel');
+                } else if (phoneNumber.startsWith('0817') || phoneNumber.startsWith('0818') || phoneNumber.startsWith('0819') || phoneNumber.startsWith('0877')) {
+                    triggerTabProgrammatically('xl');
+                } else if (phoneNumber.startsWith('0856') || phoneNumber.startsWith('0857')) {
+                    triggerTabProgrammatically('indosat');
+                } else if (phoneNumber.startsWith('0895') || phoneNumber.startsWith('0896') || phoneNumber.startsWith('0897')) {
+                    triggerTabProgrammatically('three');
+                }
+            }
+        });
+
+        function triggerTabProgrammatically(providerId) {
+            currentProvider = providerId;
+            const tabs = document.querySelectorAll('.provider-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('bg-blue-600', 'text-white', 'shadow-sm');
+                tab.classList.add('bg-gray-100', 'text-gray-600');
+            });
+            const activeTab = document.getElementById(`tab-${providerId}`);
+            if(activeTab) {
+                activeTab.classList.remove('bg-gray-100', 'text-gray-600');
+                activeTab.classList.add('bg-blue-600', 'text-white', 'shadow-sm');
+            }
+            executeSearchAndFilter();
+        }
+
+        // 2. Filter Berdasarkan Klik Manual Tab Provider
+        function filterProvider(provider) {
+            currentProvider = provider;
+            const tabs = document.querySelectorAll('.provider-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('bg-blue-600', 'text-white', 'shadow-sm');
+                tab.classList.add('bg-gray-100', 'text-gray-600');
+            });
+            event.currentTarget.classList.remove('bg-gray-100', 'text-gray-600');
+            event.currentTarget.classList.add('bg-blue-600', 'text-white', 'shadow-sm');
+            executeSearchAndFilter();
+        }
+
+        // 3. Sinkronisasi Logika Filter & Search
+        function executeSearchAndFilter() {
+            const searchText = searchInput.value.toLowerCase();
+            let visibleCount = 0;
+
+            productItems.forEach(item => {
+                const itemProvider = item.getAttribute('data-provider');
+                const itemName = item.getAttribute('data-name');
+                
+                const matchesProvider = (currentProvider === 'all' || itemProvider === currentProvider);
+                const matchesSearch = itemName.includes(searchText);
+
+                if (matchesProvider && matchesSearch) {
+                    item.classList.remove('hidden');
+                    visibleCount++;
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+
+            if (visibleCount === 0) {
+                noProduct.classList.remove('hidden');
+            } else {
+                noProduct.classList.add('hidden');
+            }
+        }
+
+        searchInput.addEventListener('input', executeSearchAndFilter);
+
+        function redirectToPayment() {
+            window.location.href = 'bayar.html';
+        }
+    </script>
+</body>
+</html>

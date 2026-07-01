@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice Pembayaran - PULSAKITA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 font-sans min-h-screen flex flex-col justify-between">
+
+    <header class="bg-blue-600 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-md mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <a href="index.html" class="text-white hover:text-gray-200">
+                    <i class="fas fa-arrow-left text-lg"></i>
+                </a>
+                <span class="font-bold text-lg tracking-wide" id="header-title">Detail Pembayaran</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-md w-full mx-auto bg-white shadow-sm pb-10">
+        
+        <div id="timer-bar" class="bg-amber-50 border-b border-amber-200 p-3 text-center text-xs text-amber-800 flex items-center justify-center space-x-2">
+            <i class="far fa-clock text-sm animate-pulse"></i>
+            <span>Selesaikan pembayaran dalam <strong id="countdown">14:59</strong></span>
+        </div>
+
+        <div id="checkout-panel" class="block">
+            <div class="p-4 border-b border-gray-100">
+                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Informasi Pesanan</h3>
+                <div class="bg-gray-50 rounded-xl p-4 border border-gray-100">
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <span class="inline-block bg-red-100 text-red-700 text-[10px] px-2 py-0.5 rounded font-bold mb-1">Telkomsel</span>
+                            <h4 class="font-bold text-gray-800 text-sm">OMG! Sosmed 14 GB</h4>
+                        </div>
+                        <span class="text-xs text-gray-500">Masa Aktif 30 Hari</span>
+                    </div>
+                    <hr class="border-gray-200 my-2">
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="text-gray-500">Nomor Tujuan:</span>
+                        <strong class="text-gray-800 tracking-wider">0812-3456-7890</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 border-b border-gray-100">
+                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">Pilih Metode Pembayaran</h3>
+                
+                <div class="space-y-2">
+                    <label class="flex items-center justify-between p-3 border border-blue-500 bg-blue-50/50 rounded-xl cursor-pointer hover:bg-blue-50 transition">
+                        <div class="flex items-center space-x-3">
+                            <input type="radio" name="payment_method" value="qris" checked class="w-4 h-4 text-blue-600 focus:ring-blue-500">
+                            <span class="text-sm font-semibold text-gray-800">QRIS (OVO, Dana, LinkAja, ShopeePay)</span>
+                        </div>
+                        <span class="text-xs bg-green-500 text-white px-1.5 py-0.5 rounded font-bold">Otomatis</span>
+                    </label>
+
+                    <label class="flex items-center justify-between p-3 border border-gray-200 rounded-xl cursor-pointer hover:bg-gray-50 transition">
+                        <div class="flex items-center space-x-3">
+                            <input type="radio" name="payment_method" value="bca" class="w-4 h-4 text-blue-600 focus:ring-blue-500">
+                            <span class="text-sm font-semibold text-gray-800">Transfer Bank BCA</span>
+                        </div>
+                        <span class="text-xs text-gray-400 font-medium">Manual</span>
+                    </label>
+
+                    <label class="flex items-center justify-between p-3 border border-gray-200 rounded-xl cursor-pointer hover:bg-gray-50 transition">
+                        <div class="flex items-center space-x-3">
+                            <input type="radio" name="payment_method" value="mandiri" class="w-4 h-4 text-blue-600 focus:ring-blue-500">
+                            <span class="text-sm font-semibold text-gray-800">Transfer Bank Mandiri</span>
+                        </div>
+                        <span class="text-xs text-gray-400 font-medium">Manual</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="p-4">
+                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Rincian Harga</h3>
+                <div class="space-y-1.5 text-sm mb-4">
+                    <div class="flex justify-between text-gray-600">
+                        <span>Harga Paket</span>
+                        <span>Rp 59.800</span>
+                    </div>
+                    <div class="flex justify-between text-gray-600">
+                        <span>Biaya Admin</span>
+                        <span>Rp 500</span>
+                    </div>
+                    <div class="flex justify-between text-gray-600">
+                        <span>Kode Unik</span>
+                        <span class="text-green-600">-Rp 12</span>
+                    </div>
+                    <hr class="border-gray-200 my-2">
+                    <div class="flex justify-between items-center text-base font-bold text-gray-800">
+                        <span>Total Pembayaran</span>
+                        <span class="text-blue-600 text-lg">Rp 59.288</span>
+                    </div>
+                </div>
+
+                <button onclick="prosesBayar()" class="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-xl shadow-md hover:bg-blue-700 transition focus:outline-none">
+                    Bayar Sekarang
+                </button>
+            </div>
+        </div>
+
+        <div id="order-panel" class="hidden p-4 space-y-4 animate-fade-in">
+            
+            <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 text-center">
+                <p class="text-xs text-blue-600 uppercase font-bold tracking-wider mb-1">Total Tagihan Anda</p>
+                <div class="text-2xl font-black text-blue-700 tracking-wide">Rp 59.288</div>
+                <p class="text-[10px] text-gray-400 mt-1">*Transfer nominal harus persis hingga 3 angka terakhir agar terbaca sistem.</p>
+            </div>
+
+            <div id="instruction-content" class="bg-gray-50 border border-gray-200 rounded-xl p-5">
+                </div>
+
+            <div class="space-y-2 pt-2">
+                <a href="https://wa.me/628123456789?text=Saya%20sudah%20transfer%20sebesar%20Rp59288%20mohon%20proses" target="_blank" class="w-full bg-green-600 text-white font-bold py-3 px-4 rounded-xl shadow-md hover:bg-green-700 transition flex items-center justify-center space-x-2 text-sm">
+                    <i class="fab fa-whatsapp text-lg"></i>
+                    <span>Konfirmasi Pembayaran (WA)</span>
+                </a>
+                <button onclick="window.location.reload()" class="w-full bg-gray-100 text-gray-600 font-semibold py-2.5 rounded-xl text-xs hover:bg-gray-200 transition">
+                    Ubah Metode Pembayaran
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-gray-800 text-gray-400 text-xs py-4 text-center w-full">
+        <div class="max-w-md mx-auto px-4">
+            <p>&copy; 2026 PULSAKITA. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Fungsi Simulasi Hitung Mundur (15 Menit)
+        let timeInSeconds = 15 * 60;
+        const countdownElement = document.getElementById('countdown');
+
+        const timer = setInterval(() => {
+            let minutes = Math.floor(timeInSeconds / 60);
+            let seconds = timeInSeconds % 60;
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+            seconds = seconds < 10 ? '0' + seconds : seconds;
+
+            countdownElement.innerText = `${minutes}:${seconds}`;
+
+            if (timeInSeconds <= 0) {
+                clearInterval(timer);
+                countdownElement.innerText = "WAKTU HABIS";
+            }
+            timeInSeconds--;
+        }, 1000);
+
+        // 2. Interaksi UI Pilihan Radio Button
+        const radioButtons = document.querySelectorAll('input[name="payment_method"]');
+        radioButtons.forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                radioButtons.forEach(rb => {
+                    rb.closest('label').classList.remove('border-blue-500', 'bg-blue-50/50');
+                    rb.closest('label').classList.add('border-gray-200');
+                });
+                if (e.target.checked) {
+                    e.target.closest('label').classList.remove('border-gray-200');
+                    e.target.closest('label').classList.add('border-blue-500', 'bg-blue-50/50');
+                }
+            });
+        });
+
+        // 3. Inti Fungsi Penggabungan: Menghasilkan Halaman Detail Order / Rekening
+        function prosesBayar() {
+            const selectedMethod = document.querySelector('input[name="payment_method"]:checked').value;
+            
+            const checkoutPanel = document.getElementById('checkout-panel');
+            const orderPanel = document.getElementById('order-panel');
+            const instructionContent = document.getElementById('instruction-content');
+            const headerTitle = document.getElementById('header-title');
+
+            // Sembunyikan panel pilih metode, tunjukkan panel instruksi order
+            checkoutPanel.classList.add('hidden');
+            orderPanel.classList.remove('hidden');
+            headerTitle.innerText = "Instruksi Pembayaran";
+
+            // Kondisional isi konten instruksi berdasarkan pilihan user
+            if (selectedMethod === 'qris') {
+                instructionContent.innerHTML = `
+                    <div class="text-center space-y-3">
+                        <span class="inline-block bg-green-100 text-green-700 text-xs font-bold px-2.5 py-0.5 rounded-full">QRIS OTOMATIS</span>
+                        <p class="text-xs text-gray-500">Silakan simpan/screenshot QR Code di bawah ini lalu scan menggunakan aplikasi Dompet Digital Anda.</p>
+                        <div class="w-48 h-48 bg-white border-2 border-gray-300 mx-auto rounded-lg flex items-center justify-center shadow-inner my-2">
+                            <i class="fas fa-qrcode text-[140px] text-gray-800"></i>
+                        </div>
+                        <p class="text-xs font-bold text-gray-700">Mendukung: OVO, DANA, LinkAja, ShopeePay, & Mobile Banking.</p>
+                    </div>
+                `;
+            } else if (selectedMethod === 'bca') {
+                instructionContent.innerHTML = `
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="bg-blue-100 text-blue-700 text-xs font-bold px-2.5 py-0.5 rounded">BANK BCA</span>
+                            <span class="text-xs text-gray-400">Transfer Manual</span>
+                        </div>
+                        <p class="text-xs text-gray-500">Silakan transfer nominal tagihan ke rekening BCA resmi kami berikut:</p>
+                        <div class="bg-white p-3 rounded-lg border border-gray-200 flex justify-between items-center">
+                            <div>
+                                <p class="text-[10px] text-gray-400 uppercase font-bold">Nomor Rekening</p>
+                                <strong class="text-base text-gray-800 tracking-wide">8625-0192-33</strong>
+                            </div>
+                            <button onclick="navigator.clipboard.writeText('8625019233'); alert('No. Rekening berhasil disalin!')" class="text-xs text-blue-600 font-bold hover:underline">Salin</button>
+                        </div>
+                        <p class="text-xs text-gray-600">Atas Nama: <strong>PT PULSA KITA UTAMA</strong></p>
+                    </div>
+                `;
+            } else if (selectedMethod === 'mandiri') {
+                instructionContent.innerHTML = `
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="bg-yellow-100 text-yellow-800 text-xs font-bold px-2.5 py-0.5 rounded">BANK MANDIRI</span>
+                            <span class="text-xs text-gray-400">Transfer Manual</span>
+                        </div>
+                        <p class="text-xs text-gray-500">Silakan transfer nominal tagihan ke rekening Mandiri resmi kami berikut:</p>
+                        <div class="bg-white p-3 rounded-lg border border-gray-200 flex justify-between items-center">
+                            <div>
+                                <p class="text-[10px] text-gray-400 uppercase font-bold">Nomor Rekening</p>
+                                <strong class="text-base text-gray-800 tracking-wide">157-00-09283-11</strong>
+                            </div>
+                            <button onclick="navigator.clipboard.writeText('157000928311'); alert('No. Rekening berhasil disalin!')" class="text-xs text-blue-600 font-bold hover:underline">Salin</button>
+                        </div>
+                        <p class="text-xs text-gray-600">Atas Nama: <strong>PT PULSA KITA UTAMA</strong></p>
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
